@@ -1,0 +1,4 @@
+(a*|b*)+;aaabbb
+((ε|a)|b*)*;abba
+(a|b)*abb(a|b)*;aaabbab
+0?(1?)?0*;0100

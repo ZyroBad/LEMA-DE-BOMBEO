@@ -1,0 +1,419 @@
+========================================================================
+CASO 1
+Expresion regular r: (a*|b*)+
+Cadena w: aaabbb
+
+CONVERSION INFIX A POSTFIX
+Tokens: [(, a, *, |, b, *, ), +]
+Tokens con CONCAT: [(, a, *, |, b, *, ), +]
+Postfix: a * b * | +
+
+CONSTRUCCION DE THOMPSON
+Paso 1
+Token: a
+Pila antes: []
+Accion: Se crea fragmento base para 'a'.
+Pila despues: [q0->q1]
+
+Paso 2
+Token: *
+Pila antes: [q0->q1]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q2->q3]
+
+Paso 3
+Token: b
+Pila antes: [q2->q3]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q2->q3, q4->q5]
+
+Paso 4
+Token: *
+Pila antes: [q2->q3, q4->q5]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q2->q3, q6->q7]
+
+Paso 5
+Token: |
+Pila antes: [q2->q3, q6->q7]
+Accion: Se combina con operador binario '|'.
+Pila despues: [q8->q9]
+
+Paso 6
+Token: +
+Pila antes: [q8->q9]
+Accion: Se aplica extension '+': una o mas repeticiones.
+Pila despues: [q10->q11]
+
+AFN GENERADO
+Estado inicial: q10
+Estado de aceptacion: q11
+Imagen SVG: output/afn_1.svg
+
+TRANSICIONES
+q0 --a--> q1
+q1 --ε--> q0
+q1 --ε--> q3
+q2 --ε--> q0
+q2 --ε--> q3
+q3 --ε--> q9
+q4 --b--> q5
+q5 --ε--> q4
+q5 --ε--> q7
+q6 --ε--> q4
+q6 --ε--> q7
+q7 --ε--> q9
+q8 --ε--> q2
+q8 --ε--> q6
+q9 --ε--> q8
+q9 --ε--> q11
+q10 --ε--> q8
+
+SIMULACION
+Cerradura epsilon inicial. Simbolo: ε. Estados: [q0, q2, q3, q4, q6, q7, q8, q9, q10, q11]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q3, q4, q6, q7, q8, q9, q11]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q3, q4, q6, q7, q8, q9, q11]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q3, q4, q6, q7, q8, q9, q11]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q6, q7, q8, q9, q11]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q6, q7, q8, q9, q11]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q6, q7, q8, q9, q11]
+
+RESULTADO: si
+========================================================================
+
+========================================================================
+CASO 2
+Expresion regular r: ((ε|a)|b*)*
+Cadena w: abba
+
+CONVERSION INFIX A POSTFIX
+Tokens: [(, (, ε, |, a, ), |, b, *, ), *]
+Tokens con CONCAT: [(, (, ε, |, a, ), |, b, *, ), *]
+Postfix: ε a | b * | *
+
+CONSTRUCCION DE THOMPSON
+Paso 1
+Token: ε
+Pila antes: []
+Accion: Se crea fragmento base para 'ε'.
+Pila despues: [q0->q1]
+
+Paso 2
+Token: a
+Pila antes: [q0->q1]
+Accion: Se crea fragmento base para 'a'.
+Pila despues: [q0->q1, q2->q3]
+
+Paso 3
+Token: |
+Pila antes: [q0->q1, q2->q3]
+Accion: Se combina con operador binario '|'.
+Pila despues: [q4->q5]
+
+Paso 4
+Token: b
+Pila antes: [q4->q5]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q4->q5, q6->q7]
+
+Paso 5
+Token: *
+Pila antes: [q4->q5, q6->q7]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q4->q5, q8->q9]
+
+Paso 6
+Token: |
+Pila antes: [q4->q5, q8->q9]
+Accion: Se combina con operador binario '|'.
+Pila despues: [q10->q11]
+
+Paso 7
+Token: *
+Pila antes: [q10->q11]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q12->q13]
+
+AFN GENERADO
+Estado inicial: q12
+Estado de aceptacion: q13
+Imagen SVG: output/afn_2.svg
+
+TRANSICIONES
+q0 --ε--> q1
+q1 --ε--> q5
+q2 --a--> q3
+q3 --ε--> q5
+q4 --ε--> q0
+q4 --ε--> q2
+q5 --ε--> q11
+q6 --b--> q7
+q7 --ε--> q6
+q7 --ε--> q9
+q8 --ε--> q6
+q8 --ε--> q9
+q9 --ε--> q11
+q10 --ε--> q4
+q10 --ε--> q8
+q11 --ε--> q10
+q11 --ε--> q13
+q12 --ε--> q10
+q12 --ε--> q13
+
+SIMULACION
+Cerradura epsilon inicial. Simbolo: ε. Estados: [q0, q1, q2, q4, q5, q6, q8, q9, q10, q11, q12, q13]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q3, q4, q5, q6, q8, q9, q10, q11, q13]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q1, q2, q4, q5, q6, q7, q8, q9, q10, q11, q13]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q1, q2, q4, q5, q6, q7, q8, q9, q10, q11, q13]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q3, q4, q5, q6, q8, q9, q10, q11, q13]
+
+RESULTADO: si
+========================================================================
+
+========================================================================
+CASO 3
+Expresion regular r: (a|b)*abb(a|b)*
+Cadena w: aaabbab
+
+CONVERSION INFIX A POSTFIX
+Tokens: [(, a, |, b, ), *, a, b, b, (, a, |, b, ), *]
+Tokens con CONCAT: [(, a, |, b, ), *, CONCAT, a, CONCAT, b, CONCAT, b, CONCAT, (, a, |, b, ), *]
+Postfix: a b | * a CONCAT b CONCAT b CONCAT a b | * CONCAT
+
+CONSTRUCCION DE THOMPSON
+Paso 1
+Token: a
+Pila antes: []
+Accion: Se crea fragmento base para 'a'.
+Pila despues: [q0->q1]
+
+Paso 2
+Token: b
+Pila antes: [q0->q1]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q0->q1, q2->q3]
+
+Paso 3
+Token: |
+Pila antes: [q0->q1, q2->q3]
+Accion: Se combina con operador binario '|'.
+Pila despues: [q4->q5]
+
+Paso 4
+Token: *
+Pila antes: [q4->q5]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q6->q7]
+
+Paso 5
+Token: a
+Pila antes: [q6->q7]
+Accion: Se crea fragmento base para 'a'.
+Pila despues: [q6->q7, q8->q9]
+
+Paso 6
+Token: CONCAT
+Pila antes: [q6->q7, q8->q9]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q6->q9]
+
+Paso 7
+Token: b
+Pila antes: [q6->q9]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q6->q9, q10->q11]
+
+Paso 8
+Token: CONCAT
+Pila antes: [q6->q9, q10->q11]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q6->q11]
+
+Paso 9
+Token: b
+Pila antes: [q6->q11]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q6->q11, q12->q13]
+
+Paso 10
+Token: CONCAT
+Pila antes: [q6->q11, q12->q13]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q6->q13]
+
+Paso 11
+Token: a
+Pila antes: [q6->q13]
+Accion: Se crea fragmento base para 'a'.
+Pila despues: [q6->q13, q14->q15]
+
+Paso 12
+Token: b
+Pila antes: [q6->q13, q14->q15]
+Accion: Se crea fragmento base para 'b'.
+Pila despues: [q6->q13, q14->q15, q16->q17]
+
+Paso 13
+Token: |
+Pila antes: [q6->q13, q14->q15, q16->q17]
+Accion: Se combina con operador binario '|'.
+Pila despues: [q6->q13, q18->q19]
+
+Paso 14
+Token: *
+Pila antes: [q6->q13, q18->q19]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q6->q13, q20->q21]
+
+Paso 15
+Token: CONCAT
+Pila antes: [q6->q13, q20->q21]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q6->q21]
+
+AFN GENERADO
+Estado inicial: q6
+Estado de aceptacion: q21
+Imagen SVG: output/afn_3.svg
+
+TRANSICIONES
+q0 --a--> q1
+q1 --ε--> q5
+q2 --b--> q3
+q3 --ε--> q5
+q4 --ε--> q0
+q4 --ε--> q2
+q5 --ε--> q4
+q5 --ε--> q7
+q6 --ε--> q4
+q6 --ε--> q7
+q7 --ε--> q8
+q8 --a--> q9
+q9 --ε--> q10
+q10 --b--> q11
+q11 --ε--> q12
+q12 --b--> q13
+q13 --ε--> q20
+q14 --a--> q15
+q15 --ε--> q19
+q16 --b--> q17
+q17 --ε--> q19
+q18 --ε--> q14
+q18 --ε--> q16
+q19 --ε--> q18
+q19 --ε--> q21
+q20 --ε--> q18
+q20 --ε--> q21
+
+SIMULACION
+Cerradura epsilon inicial. Simbolo: ε. Estados: [q0, q2, q4, q6, q7, q8]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q4, q5, q7, q8, q9, q10]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q4, q5, q7, q8, q9, q10]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q4, q5, q7, q8, q9, q10]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q7, q8, q11, q12]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q7, q8, q13, q14, q16, q18, q20, q21]
+Se consume 'a' y se aplica cerradura epsilon. Simbolo: a. Estados: [q0, q1, q2, q4, q5, q7, q8, q9, q10, q14, q15, q16, q18, q19, q21]
+Se consume 'b' y se aplica cerradura epsilon. Simbolo: b. Estados: [q0, q2, q3, q4, q5, q7, q8, q11, q12, q14, q16, q17, q18, q19, q21]
+
+RESULTADO: si
+========================================================================
+
+========================================================================
+CASO 4
+Expresion regular r: 0?(1?)?0*
+Cadena w: 0100
+
+CONVERSION INFIX A POSTFIX
+Tokens: [0, ?, (, 1, ?, ), ?, 0, *]
+Tokens con CONCAT: [0, ?, CONCAT, (, 1, ?, ), ?, CONCAT, 0, *]
+Postfix: 0 ? 1 ? ? CONCAT 0 * CONCAT
+
+CONSTRUCCION DE THOMPSON
+Paso 1
+Token: 0
+Pila antes: []
+Accion: Se crea fragmento base para '0'.
+Pila despues: [q0->q1]
+
+Paso 2
+Token: ?
+Pila antes: [q0->q1]
+Accion: Se aplica extension '?': cero o una repeticion.
+Pila despues: [q2->q3]
+
+Paso 3
+Token: 1
+Pila antes: [q2->q3]
+Accion: Se crea fragmento base para '1'.
+Pila despues: [q2->q3, q4->q5]
+
+Paso 4
+Token: ?
+Pila antes: [q2->q3, q4->q5]
+Accion: Se aplica extension '?': cero o una repeticion.
+Pila despues: [q2->q3, q6->q7]
+
+Paso 5
+Token: ?
+Pila antes: [q2->q3, q6->q7]
+Accion: Se aplica extension '?': cero o una repeticion.
+Pila despues: [q2->q3, q8->q9]
+
+Paso 6
+Token: CONCAT
+Pila antes: [q2->q3, q8->q9]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q2->q9]
+
+Paso 7
+Token: 0
+Pila antes: [q2->q9]
+Accion: Se crea fragmento base para '0'.
+Pila despues: [q2->q9, q10->q11]
+
+Paso 8
+Token: *
+Pila antes: [q2->q9, q10->q11]
+Accion: Se aplica cerradura de Kleene.
+Pila despues: [q2->q9, q12->q13]
+
+Paso 9
+Token: CONCAT
+Pila antes: [q2->q9, q12->q13]
+Accion: Se combina con operador binario 'CONCAT'.
+Pila despues: [q2->q13]
+
+AFN GENERADO
+Estado inicial: q2
+Estado de aceptacion: q13
+Imagen SVG: output/afn_4.svg
+
+TRANSICIONES
+q0 --0--> q1
+q1 --ε--> q3
+q2 --ε--> q0
+q2 --ε--> q3
+q3 --ε--> q8
+q4 --1--> q5
+q5 --ε--> q7
+q6 --ε--> q4
+q6 --ε--> q7
+q7 --ε--> q9
+q8 --ε--> q6
+q8 --ε--> q9
+q9 --ε--> q12
+q10 --0--> q11
+q11 --ε--> q10
+q11 --ε--> q13
+q12 --ε--> q10
+q12 --ε--> q13
+
+SIMULACION
+Cerradura epsilon inicial. Simbolo: ε. Estados: [q0, q2, q3, q4, q6, q7, q8, q9, q10, q12, q13]
+Se consume '0' y se aplica cerradura epsilon. Simbolo: 0. Estados: [q1, q3, q4, q6, q7, q8, q9, q10, q11, q12, q13]
+Se consume '1' y se aplica cerradura epsilon. Simbolo: 1. Estados: [q5, q7, q9, q10, q12, q13]
+Se consume '0' y se aplica cerradura epsilon. Simbolo: 0. Estados: [q10, q11, q13]
+Se consume '0' y se aplica cerradura epsilon. Simbolo: 0. Estados: [q10, q11, q13]
+
+RESULTADO: si
+========================================================================
